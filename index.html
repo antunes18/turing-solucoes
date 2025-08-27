@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turing Soluções LTDA - Conectando caminhos e criando soluções!</title>
+    <meta name="description" content="Agilidade e comprometimento no transporte e logística pelo Brasil. Transporte rodoviário de carga, manutenção de veículos e soluções logísticas.">
+    <meta name="keywords" content="transporte rodoviário, carga, logística, Araguaína, TO, manutenção veicular, frete, transporte de carga">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://turingsolucoes.com.br/">
+    <meta property="og:title" content="Turing Soluções LTDA - Conectando caminhos e criando soluções!">
+    <meta property="og:description" content="Agilidade e comprometimento no transporte e logística pelo Brasil.">
+    <meta property="og:image" content="https://turingsolucoes.com.br/img/og-image.jpg">
+    
+    <!-- Schema.org markup for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TransportationService",
+      "name": "Turing Soluções LTDA",
+      "image": "https://turingsolucoes.com.br/img/logo.jpg",
+      "description": "Agilidade e comprometimento no transporte e logística pelo Brasil.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua 14, Loteamento Nova Araguaína",
+        "addressLocality": "Araguaína",
+        "addressRegion": "TO",
+        "postalCode": "77815-310",
+        "addressCountry": "BR"
+      },
+      "serviceType": "Transporte rodoviário de carga",
+      "areaServed": "Brasil",
+      "foundationDate": "2023-03-30"
+    }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- PrimeVue CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/primevue/resources/themes/lara-light-blue/theme.css" />
+    <link rel="stylesheet" href="https://unpkg.com/primeicons/primeicons.css" />
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome for Instagram icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #F14333;
+            --secondary-color: #141414;
+            --accent-color: #EE5C30;
+            --dark-gray: #434543;
+            --light-color: #FFFFFF;
+            --text-color: #141414;
+            --black-oled: #000000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: var(--light-color);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--light-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .logo-highlight {
+            color: var(--secondary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(20, 20, 20, 0.85), rgba(20, 20, 20, 0.9)), url('/hero_section_background_image.jpg') center/cover no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--primary-color);
+            margin-right: 15px;
+        }
+        
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+        }
+        
+        .cta-button.secondary {
+            background-color: transparent;
+            border-color: var(--light-color);
+            color: var(--light-color);
+        }
+        
+        .cta-button.secondary:hover {
+            background-color: var(--light-color);
+            color: var(--secondary-color);
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background-color: var(--light-color);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--dark-gray);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #eee;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .about-features {
+            margin-top: 30px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .feature-icon {
+            color: var(--primary-color);
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--secondary-color);
+            color: var(--light-color);
+        }
+        
+        .contact .section-title,
+        .contact .section-subtitle {
+            color: var(--light-color);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .contact-form {
+            background-color: var(--dark-gray);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--light-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #555;
+            border-radius: 5px;
+            font-family: 'Inter', sans-serif;
+            background-color: #333;
+            color: var(--light-color);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #d32f1e;
+        }
+        
+        .instagram-cta {
+            display: block;
+            text-align: center;
+            background-color: transparent;
+            color: var(--light-color);
+            border: 2px solid var(--light-color);
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+        
+        .instagram-cta:hover {
+            background-color: var(--light-color);
+            color: var(--secondary-color);
+        }
+        
+        .instagram-cta i {
+            margin-right: 8px;
+        }
+        
+        /* Instagram Floating Button */
+        .instagram-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .instagram-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
+        }
+        
+        .instagram-float i {
+            font-size: 24px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--black-oled);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .footer-links h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--light-color);
+        }
+        
+        .footer-links h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-social a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .cta-button {
+                margin-right: 0;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <div class="logo-text">Turing<span class="logo-highlight"> Soluções</span></div>
+                    </div>
+                    <nav>
+                        <ul>
+                            <li><a href="#inicio">Início</a></li>
+                            <li><a href="#servicos">Serviços</a></li>
+                            <li><a href="#sobre">Sobre</a></li>
+                            <li><a href="#contato">Contato</a></li>
+                        </ul>
+                        <button class="mobile-menu-btn">
+                            <i class="pi pi-bars"></i>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="inicio">
+            <div class="container">
+                <div class="hero-content" data-aos="fade-right">
+                    <h1 class="hero-title">Conectando caminhos e criando soluções!</h1>
+                    <p class="hero-subtitle">Agilidade e comprometimento no transporte e logística pelo Brasil.</p>
+                    <div class="cta-buttons">
+                        <a href="#contato" class="cta-button">Solicitar Orçamento</a>
+                        <a href="https://www.instagram.com/turingsolucoes/" target="_blank" class="cta-button secondary">
+                            <i class="fab fa-instagram"></i> Siga-nos no Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services" id="servicos">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Nossos Serviços</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Oferecemos soluções completas em transporte e logística para atender suas necessidades</p>
+                
+                <div class="services-grid">
+                    <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="service-icon">
+                            <i class="pi pi-truck"></i>
+                        </div>
+                        <h3 class="service-title">Transporte Rodoviário de Carga</h3>
+                        <p>Transporte municipal, intermunicipal, interestadual e internacional de cargas em geral, exceto produtos perigosos.</p>
+                    </div>
+                    
+                    <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="service-icon">
+                            <i class="pi pi-cog"></i>
+                        </div>
+                        <h3 class="service-title">Manutenção e Reparo</h3>
+                        <p>Serviços especializados em manutenção e reparação mecânica de veículos automotores.</p>
+                    </div>
+                    
+                    <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="service-icon">
+                            <i class="pi pi-wrench"></i>
+                        </div>
+                        <h3 class="service-title">Serviços de Borracharia</h3>
+                        <p>Serviços completos de borracharia para veículos automotores, com qualidade e agilidade.</p>
+                    </div>
+                    
+                    <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+                        <div class="service-icon">
+                            <i class="pi pi-shopping-cart"></i>
+                        </div>
+                        <h3 class="service-title">Peças e Acessórios</h3>
+                        <p>Comércio de peças e acessórios novos para veículos automotores, pneumáticos e câmaras-de-ar.</p>
+                    </div>
+                    
+                    <div class="service-card" data-aos="fade-up" data-aos-delay="600">
+                        <div class="service-icon">
+                            <i class="pi pi-tint"></i>
+                        </div>
+                        <h3 class="service-title">Lubrificantes</h3>
+                        <p>Comércio varejista de lubrificantes de alta qualidade para todos os tipos de veículos.</p>
+                    </div>
+                    
+                    <div class="service-card" data-aos="fade-up" data-aos-delay="700">
+                        <div class="service-icon">
+                            <i class="pi pi-car"></i>
+                        </div>
+                        <h3 class="service-title">Locação com Motorista</h3>
+                        <p>Serviço de transporte de passageiros com locação de automóveis e motorista profissional.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="sobre">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-image" data-aos="fade-right">
+                        <img src="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?ixlib=rb-4.0.3" alt="Empresa TURING SOLUCOES">
+                    </div>
+                    <div class="about-text" data-aos="fade-left">
+                        <h2>Sobre a Turing Soluções</h2>
+                        <p>A TURING SOLUCOES LTDA é uma empresa especializada em transporte rodoviário de carga e soluções logísticas, com sede em Araguaína/TO. Desde nossa fundação em 2023, temos nos dedicado a oferecer serviços de qualidade com agilidade e comprometimento.</p>
+                        <p>Nossa missão é conectar caminhos e criar soluções eficientes para o transporte de cargas, contribuindo para o desenvolvimento do comércio e indústria em todo o Brasil.</p>
+                        
+                        <div class="about-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i class="pi pi-check"></i>
+                                </div>
+                                <div>CNPJ: 50.141.291/0001-06</div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i class="pi pi-check"></i>
+                                </div>
+                                <div>Situação cadastral: ATIVA</div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i class="pi pi-check"></i>
+                                </div>
+                                <div>Atuação em todo território nacional</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contato">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Entre em Contato</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Solicite um orçamento ou tire suas dúvidas sobre nossos serviços</p>
+                
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="contact-item" data-aos="fade-right" data-aos-delay="200">
+                            <div class="contact-icon">
+                                <i class="pi pi-map-marker"></i>
+                            </div>
+                            <div>
+                                <h3>Endereço</h3>
+                                <p>Rua 14, Loteamento Nova Araguaína<br>77815-310, Araguaína/TO</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item" data-aos="fade-right" data-aos-delay="300">
+                            <div class="contact-icon">
+                                <i class="pi pi-phone"></i>
+                            </div>
+                            <div>
+                                <h3>Telefone</h3>
+                                <p>(11) 99999-9999</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item" data-aos="fade-right" data-aos-delay="400">
+                            <div class="contact-icon">
+                                <i class="pi pi-envelope"></i>
+                            </div>
+                            <div>
+                                <h3>Email</h3>
+                                <p>contato@turingsolucoes.com.br</p>
+                            </div>
+                        </div>
+                        
+                        <a href="https://www.instagram.com/turingsolucoes/" target="_blank" class="instagram-cta" data-aos="fade-right" data-aos-delay="500">
+                            <i class="fab fa-instagram"></i> Siga-nos no Instagram
+                        </a>
+                    </div>
+                    
+                    <div class="contact-form" data-aos="fade-left" data-aos-delay="600">
+                        <form @submit.prevent="submitForm">
+                            <div class="form-group">
+                                <label for="name">Nome Completo</label>
+                                <input type="text" id="name" class="form-control" v-model="formData.name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" class="form-control" v-model="formData.email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Telefone</label>
+                                <input type="tel" id="phone" class="form-control" v-model="formData.phone" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="service">Serviço de Interesse</label>
+                                <select id="service" class="form-control" v-model="formData.service" required>
+                                    <option value="">Selecione um serviço</option>
+                                    <option value="transporte">Transporte Rodoviário de Carga</option>
+                                    <option value="manutencao">Manutenção e Reparo</option>
+                                    <option value="borracharia">Serviços de Borracharia</option>
+                                    <option value="pecas">Peças e Acessórios</option>
+                                    <option value="lubrificantes">Lubrificantes</option>
+                                    <option value="locacao">Locação com Motorista</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Mensagem</label>
+                                <textarea id="message" class="form-control" v-model="formData.message" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">Enviar Mensagem</button>
+                            
+                            <a href="https://www.instagram.com/turingsolucoes/" target="_blank" class="instagram-cta">
+                                <i class="fab fa-instagram"></i> Ou fale conosco pelo Instagram
+                            </a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instagram Floating Button -->
+        <a href="https://www.instagram.com/turingsolucoes/" target="_blank" class="instagram-float">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-about">
+                        <div class="footer-logo">Turing Soluções</div>
+                        <p>Conectando caminhos e criando soluções no transporte e logística desde 2023.</p>
+                        <p>Rua 14, Loteamento Nova Araguaína<br>77815-310, Araguaína/TO</p>
+                        
+                        <div class="footer-social">
+                            <a href="https://www.instagram.com/turingsolucoes/" target="_blank">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                            <a href="#">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h3>Serviços</h3>
+                        <ul>
+                            <li><a href="#">Transporte Rodoviário</a></li>
+                            <li><a href="#">Manutenção de Veículos</a></li>
+                            <li><a href="#">Serviços de Borracharia</a></li>
+                            <li><a href="#">Peças e Acessórios</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h3>Links Rápidos</h3>
+                        <ul>
+                            <li><a href="#inicio">Início</a></li>
+                            <li><a href="#servicos">Serviços</a></li>
+                            <li><a href="#sobre">Sobre</a></li>
+                            <li><a href="#contato">Contato</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    &copy; 2023 TURING SOLUCOES LTDA - Todos os direitos reservados
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Vue 3 and PrimeVue -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/primevue/core/core.min.js"></script>
+    
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 1000,
+                once: true,
+                easing: 'ease-in-out'
+            });
+        });
+        
+        // Vue App
+        const { createApp, ref } = Vue;
+        
+        const app = createApp({
+            setup() {
+                const formData = ref({
+                    name: '',
+                    email: '',
+                    phone: '',
+                    service: '',
+                    message: ''
+                });
+                
+                const submitForm = () => {
+                    // Here you would typically send the form data to a server
+                    alert('Obrigado por entrar em contato! Retornaremos em breve.');
+                    
+                    // Reset form
+                    formData.value = {
+                        name: '',
+                        email: '',
+                        phone: '',
+                        service: '',
+                        message: ''
+                    };
+                };
+                
+                return {
+                    formData,
+                    submitForm
+                };
+            }
+        });
+        
+        // Mount the app
+        app.use(primevue.config.default);
+        app.mount('#app');
+    </script>
+</body>
+</html>
